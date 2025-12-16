@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuenta regresiva FLOPX</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .top-image {
+      max-width: 300px;
+      width: 80%;
+      margin-bottom: 30px;
+    }
+
+    .countdown {
+      font-size: 48px;
+      margin-bottom: 30px;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .final {
+      display: none;
+    }
+
+    .final img {
+      max-width: 400px;
+      width: 90%;
+      margin-bottom: 20px;
+    }
+
+    .final p {
+      font-size: 20px;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <img src="https://i.imgur.com/6pUKYOr.png" alt="Imagen superior" class="top-image" />
+
+    <div id="countdown" class="countdown"></div>
+
+    <div id="final" class="final">
+      <img src="https://i.imgur.com/lNKCnhB.png" alt="Imagen final" />
+      <p>FLOPX de sayler estará disponible próximamente</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Estreno: 15 dic 2025 – 11:30 PM Colombia (UTC-5)
+    // UTC: 16 dic 2025 – 04:30
+    const targetDateUTC = Date.UTC(
+      2025, 11, 16,
+      4, 30, 0
+    );
+
+    const countdownEl = document.getElementById("countdown");
+    const finalEl = document.getElementById("final");
+    const topImage = document.querySelector(".top-image");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDateUTC - now;
+
+      if (diff <= 0) {
+        countdownEl.style.display = "none";
+        topImage.style.display = "none";
+        finalEl.style.display = "block";
+        return;
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      countdownEl.textContent = `${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
